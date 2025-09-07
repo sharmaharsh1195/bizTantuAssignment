@@ -4,6 +4,7 @@ import com.bizTantuAssignment.bizTantuAssignment.Entity.Subject;
 import com.bizTantuAssignment.bizTantuAssignment.DTO.SubjectRequestDTO;
 import com.bizTantuAssignment.bizTantuAssignment.DTO.SubjectResponseDTO;
 import com.bizTantuAssignment.bizTantuAssignment.Service.SubjectService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -21,7 +22,7 @@ public class SubjectController {
     private SubjectService subjectService;
 
     @PostMapping("/addSubject")
-    public ResponseEntity<SubjectResponseDTO> addSubject(@RequestBody SubjectRequestDTO subjectRequestDTO) {
+    public ResponseEntity<SubjectResponseDTO> addSubject(@Valid @RequestBody SubjectRequestDTO subjectRequestDTO) {
             Subject subject = convertToEntity(subjectRequestDTO);
             Subject savedSubject = subjectService.addSubject(subject);
             SubjectResponseDTO responseDTO = convertToResponseDTO(savedSubject);

@@ -4,6 +4,7 @@ import com.bizTantuAssignment.bizTantuAssignment.Entity.Student;
 import com.bizTantuAssignment.bizTantuAssignment.Entity.Subject;
 import com.bizTantuAssignment.bizTantuAssignment.DTO.*;
 import com.bizTantuAssignment.bizTantuAssignment.Service.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -24,7 +25,7 @@ public class StudentController {
     }
 
     @PostMapping("/addStudent")
-    public ResponseEntity<StudentResponseDTO> addStudent(@RequestBody StudentRequestDTO studentRequestDTO) {
+    public ResponseEntity<StudentResponseDTO> addStudent(@Valid @RequestBody StudentRequestDTO studentRequestDTO) {
         Student student = convertToEntity(studentRequestDTO);
         Student savedStudent = studentService.addStudent(student);
         StudentResponseDTO responseDTO = convertToResponseDTO(savedStudent);
